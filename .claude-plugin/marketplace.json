@@ -1,0 +1,14 @@
+{
+  "name": "code-wrapped",
+  "owner": {
+    "name": "chanukyapekala"
+  },
+  "plugins": [
+    {
+      "name": "code-wrapped",
+      "source": "./",
+      "description": "Your year in Claude Code, Wrapped-style. A shareable recap slide from local data only."
+    }
+  ],
+  "description": "Your year with Claude Code, Wrapped-style: a shareable recap slide built from local data only."
+}
