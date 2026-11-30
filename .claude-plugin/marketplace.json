@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "code-wrapped",
-      "source": "./",
+      "source": "./plugins/code-wrapped",
       "description": "Your year in Claude Code, Wrapped-style. A shareable recap slide from local data only."
     }
   ],
