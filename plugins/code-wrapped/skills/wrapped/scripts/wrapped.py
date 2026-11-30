@@ -4,11 +4,11 @@
 Reads only local files and never sends data anywhere:
   ~/.claude/history.jsonl           every prompt you typed (time + project)
   ~/.claude/projects/**/*.jsonl     session transcripts (models, tokens; kept ~30 days)
-  ~/.claude.json                    lifetime counters and per-project last-session model usage
   git log in each project you used Claude Code in   commits co-authored with Claude
 
 Writes <out>/stats.json, <out>/slide.html and, when Chrome/Chromium is found, <out>/slide.png.
 Prompt text is used only for counts. The output never contains full prompts.
+Never reads ~/.claude.json or credential files, and ignores pasted content in history.
 """
 import argparse, collections as C, datetime as D, glob, html, json, os, re, shutil, subprocess, sys
 
@@ -116,7 +116,7 @@ def prompt_stats(year):
 
 
 # ---------------------------------------------------------------- transcripts + config
-def model_stats(year, project_paths):
+def model_stats(year):
     msgs, tokens, seen, first, last = C.Counter(), C.Counter(), set(), None, None
     for f in glob.glob(os.path.join(CLAUDE_DIR, "projects", "**", "*.jsonl"), recursive=True):
         for r in load_jsonl(f):
@@ -136,35 +136,12 @@ def model_stats(year, project_paths):
             for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"):
                 tokens[k] += u.get(k) or 0
             first = min(first or ts, ts); last = max(last or ts, ts)
-    snap = C.Counter()
-    counters = {}
-    try:
-        with open(os.path.join(HOME, ".claude.json")) as f:
-            cfg = json.load(f)
-    except (OSError, ValueError):
-        cfg = {}
-    # lastModelUsage is undated (it is each project's most recent session), so trust it only for the current year
-    active = set(project_paths) if year == D.date.today().year else set()
-    for path, v in (cfg.get("projects") or {}).items():
-        if path not in active:
-            continue
-        for mid, u in (v.get("lastModelUsage") or {}).items():
-            snap[pretty_model(mid)] += (u.get("outputTokens") or 0) + (u.get("inputTokens") or 0)
-    for k in ("numStartups", "promptQueueUseCount", "btwUseCount", "firstStartTime"):
-        if k in cfg:
-            counters[k] = cfg[k]
-    models = sorted(set(msgs) | {k for k, v in snap.items() if v})
-    if msgs:
-        top = msgs.most_common(1)[0][0]
-    elif snap:
-        top = snap.most_common(1)[0][0]
-    else:
-        top = None
+    models = sorted(msgs)
+    top = msgs.most_common(1)[0][0] if msgs else None
     return {
         "models": models, "top_model": top, "model_messages": dict(msgs),
         "recorded_tokens": sum(tokens.values()), "recorded_output_tokens": tokens["output_tokens"],
         "recorded_from": (first or "")[:10], "recorded_to": (last or "")[:10],
-        "lifetime_counters": counters,
     }
 
 
@@ -333,7 +310,7 @@ def main():
     s, paths = prompt_stats(a.year)
     if not s:
         sys.exit(f"No Claude Code prompts found for {a.year} in {CLAUDE_DIR}/history.jsonl.")
-    m = model_stats(a.year, paths)
+    m = model_stats(a.year)
     g = None if a.no_git else git_stats(a.year, paths, a.author)
 
     out = a.out or os.path.join(os.getcwd(), f"code-wrapped-{a.year}")
