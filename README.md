@@ -27,7 +27,7 @@ Then ask: **"show me my Claude Code wrapped"** or run `/code-wrapped:wrapped`.
 Or run the script directly, without Claude:
 
 ```bash
-python3 skills/wrapped/scripts/wrapped.py --year 2026 --label personal --out ~/Desktop/wrapped
+python3 plugins/code-wrapped/skills/wrapped/scripts/wrapped.py --year 2026 --label personal --out ~/Desktop/wrapped
 ```
 
 Requirements: Python 3.8+, git (optional, for commit stats), and Chrome, Chromium, Edge or Brave (optional, for the PNG).
