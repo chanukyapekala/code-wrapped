@@ -8,6 +8,11 @@
       "name": "code-wrapped",
       "source": "./plugins/code-wrapped",
       "description": "Your year in Claude Code, Wrapped-style. A shareable recap slide from local data only."
+    },
+    {
+      "name": "code-wrapped-lite",
+      "source": "./plugins/code-wrapped-lite",
+      "description": "Instructions-only edition: Claude computes your Claude Code Wrapped from documented definitions. No bundled code."
     }
   ],
   "description": "Your year with Claude Code, Wrapped-style: a shareable recap slide built from local data only."

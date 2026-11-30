@@ -15,11 +15,20 @@ It's a fun, summarized way to get to know how you actually use Claude Code: when
 - Lines added and removed, favorite day, best streak
 - Your most-sent reply ("yes" × 233) and your please-to-thanks ratio
 
+## Two editions
+
+| Plugin | What it ships | Best for |
+|---|---|---|
+| `code-wrapped` | A fixed Python script and slide template | Identical numbers on every run |
+| `code-wrapped-lite` | Markdown instructions only | Environments that only allow instruction-only plugins |
+
 ## Install
 
 ```
 /plugin marketplace add chanukyapekala/code-wrapped
 /plugin install code-wrapped@code-wrapped
+# or the instructions-only edition:
+/plugin install code-wrapped-lite@code-wrapped
 ```
 
 Then ask: **"show me my Claude Code wrapped"** or run `/code-wrapped:wrapped`.

@@ -1,8 +1,8 @@
-code-wrapped-*/
+/code-wrapped-*/
 __pycache__/
 *.png
 !docs/*.png
 stats.json
-!plugins/code-wrapped/.claude-plugin/icon.png
+!plugins/*/.claude-plugin/icon.png
 .idea/
 .DS_Store
