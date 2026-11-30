@@ -7,7 +7,15 @@
   },
   "repository": "https://github.com/chanukyapekala/code-wrapped",
   "license": "MIT",
-  "keywords": ["wrapped", "stats", "year-in-review", "usage"],
-  "skills": ["./skills/wrapped"],
-  "icon": "./.claude-plugin/icon.png"
+  "keywords": [
+    "wrapped",
+    "stats",
+    "year-in-review",
+    "usage"
+  ],
+  "skills": [
+    "./skills/wrapped"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/chanukyapekala/code-wrapped/blob/main/PRIVACY.md"
 }
