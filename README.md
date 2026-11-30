@@ -51,6 +51,10 @@ Requirements: Python 3.8+, git (optional, for commit stats), and Chrome, Chromiu
 
 Claude Code doesn't keep a full-year token count locally, so the slide shows tokens of code you actually shipped, which can be verified. Check `stats.json` before sharing it, because it lists your top project names.
 
+## Privacy
+
+Everything runs locally and nothing is uploaded. See the [privacy policy](https://github.com/chanukyapekala/code-wrapped/blob/main/PRIVACY.md) for exactly what's read and saved.
+
 Unofficial fan project. Not affiliated with Anthropic.
 
 ## License
