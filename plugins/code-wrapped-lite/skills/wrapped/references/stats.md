@@ -2,18 +2,20 @@
 
 Compute every stat exactly as defined here. Results should match the full `code-wrapped` plugin, so two people's slides mean the same thing.
 
-`CLAUDE_DIR` is `$CLAUDE_CONFIG_DIR` if set, otherwise `~/.claude`. Read files line by line and skip lines that aren't valid JSON. Use local time for all dates and hours.
+`CLAUDE_DIR` is `~/.claude`, unless the user has told you their Claude Code data lives in another folder. Read files line by line and skip lines that aren't valid JSON. Use local time for all dates and hours.
+
+Read only the files named here. Don't open settings, account or credential files, or any file that can hold keys. None of the stats need them.
 
 ## Contents
 1. Prompt stats (history.jsonl)
-2. Model and token stats (transcripts, ~/.claude.json)
+2. Model and token stats (transcripts)
 3. Git stats
 4. Persona
 5. stats.json shape
 
 ## 1. Prompt stats: `CLAUDE_DIR/history.jsonl`
 
-Each line is one prompt the user typed: `{"display": str, "timestamp": int (ms since epoch), "project": str (absolute path), "pastedContents": {...}}`.
+Each line is one prompt the user typed: `{"display": str, "timestamp": int (ms since epoch), "project": str (absolute path), "pastedContents": {...}}`. Ignore `pastedContents`: pasted text can contain secrets, and no stat uses it.
 
 Trim whitespace from `display` first. Every check below uses the trimmed text. Keep rows whose local date falls in the target year. Then:
 
@@ -50,16 +52,10 @@ Use lines where `type == "assistant"` and `message.model` exists and isn't `"<sy
 - **Model messages:** count per pretty model name (see below).
 - **Recorded tokens:** sum `input_tokens`, `output_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens` from `message.usage`. Keep output separately. Record the first and last dates seen as `recorded_from` and `recorded_to`.
 
-### `~/.claude.json` (current year only)
-
-`projects[<path>].lastModelUsage` maps model IDs to `{inputTokens, outputTokens, ...}` for that project's **most recent session**, with no date. Use it only when the target year is the current year, and only for projects that appear in this year's history. Add input and output tokens per pretty model name. For a past year, ignore it completely, or older recaps would show this year's models.
-
-Also copy these lifetime counters if present: `numStartups`, `promptQueueUseCount`, `btwUseCount`, `firstStartTime`. They're all-time totals, so say so wherever they appear.
-
 ### Results
 
-- `models`: sorted union of model names from transcripts and the snapshot (snapshot models only if they have tokens).
-- `top_model`: the model with the most transcript messages. If there are none, the model with the most snapshot tokens. Otherwise null.
+- `models`: sorted model names seen in the transcripts.
+- `top_model`: the model with the most transcript messages, or null if there are none.
 
 ### Pretty model names
 
@@ -106,7 +102,7 @@ Check these in order and use the first that matches:
                "projects": 0, "top_projects": [], "words_typed": 0, "please": 0, "thanks": 0,
                "questions": 0, "top_reply": "", "top_reply_count": 0, "persona": "" },
   "models": { "models": [], "top_model": null, "model_messages": {}, "recorded_tokens": 0,
-              "recorded_output_tokens": 0, "recorded_from": "", "recorded_to": "", "lifetime_counters": {} },
+              "recorded_output_tokens": 0, "recorded_from": "", "recorded_to": "" },
   "git": null
 }
 ```

@@ -29,11 +29,11 @@ Explain this when the user asks, or when a number looks surprising. Being honest
 | Stat | Source | Caveat |
 |---|---|---|
 | Prompts, active days, streaks, hours, weekdays, projects, replies | `~/.claude/history.jsonl` | Covers the whole year. Prompt text is used only for counts. |
-| Models, most used model | Session transcripts plus each project's last session in `~/.claude.json` | Transcripts are deleted after about 30 days, so this reflects recent use. |
+| Models, most used model | Session transcripts | Transcripts are deleted after about 30 days, so this reflects recent use. |
 | Recorded tokens | Session transcripts | Only the last ~30 days. Never present it as a yearly total. |
 | Commits, lines, tokens of code shipped | `git log` in repos where Claude Code was used, filtered to commits with a `Co-Authored-By: Claude` trailer | Counts what was committed, not what the model processed. Lockfiles and generated files are excluded. Tokens are approximate (characters ÷ 3.5). |
 
-A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest the Anthropic Console usage page (for API keys) or the account's usage settings. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
+A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest the Anthropic Console usage page (for API billing) or the account's usage settings. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
 
 Avoid energy, water and tree comparisons. No per-token figures are published, and public estimates vary 10× or more. Text comparisons hold up better: the slide compares code characters to *Harry Potter and the Philosopher's Stone* (~430K characters).
 

@@ -17,6 +17,6 @@ Ask Claude: **"show me my Claude Code wrapped"**, or run `/code-wrapped-lite:wra
 
 ## Privacy
 
-Everything is read locally: `~/.claude/history.jsonl`, session transcripts, `~/.claude.json` and `git log`. Nothing is uploaded, and prompts are only counted, never quoted. Check `stats.json` before sharing it, because it lists your project names.
+Everything is read locally: `~/.claude/history.jsonl`, session transcripts and `git log`. It never opens settings, account or credential files. Nothing is uploaded, and prompts are only counted, never quoted. Check `stats.json` before sharing it, because it lists your project names.
 
 Unofficial fan project. Not affiliated with Anthropic.
