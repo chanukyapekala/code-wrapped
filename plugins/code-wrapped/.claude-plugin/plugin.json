@@ -1,6 +1,6 @@
 {
   "name": "code-wrapped",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Your year in Claude Code, Wrapped-style: a shareable recap slide built from your local Claude Code history and git commits. Everything stays on your machine.",
   "author": {
     "name": "chanukyapekala"
@@ -16,6 +16,5 @@
   "skills": [
     "./skills/wrapped"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/chanukyapekala/code-wrapped/blob/main/PRIVACY.md"
 }
