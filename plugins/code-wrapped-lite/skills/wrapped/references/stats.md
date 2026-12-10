@@ -47,10 +47,10 @@ Text stats use only rows whose `display` doesn't start with `/` (slash commands 
 
 ### Session transcripts: `projects/**/*.jsonl` in the data folder (recursive)
 
-Use lines where `type == "assistant"` and `message.model` exists and isn't `"<synthetic>"`. Keep lines whose ISO `timestamp` starts with the target year. Deduplicate on `message.id`, falling back to the line's `uuid`, because one response is often written across several lines.
+Use lines where `type == "assistant"` and the `message` object has a `model` field that isn't `"<synthetic>"`. Keep lines whose ISO `timestamp` starts with the target year. Deduplicate on the `id` field inside `message`, falling back to the line's `uuid`, because one response is often written across several lines.
 
 - **Model messages:** count per pretty model name (see below).
-- **Recorded tokens:** sum `input_tokens`, `output_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens` from `message.usage`. Keep output separately. Record the first and last dates seen as `recorded_from` and `recorded_to`.
+- **Recorded tokens:** sum `input_tokens`, `output_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens` from the `usage` object inside `message`. Keep output separately. Record the first and last dates seen as `recorded_from` and `recorded_to`.
 
 ### Results
 
@@ -69,16 +69,14 @@ Remove any `[...]` suffix, then match `claude-(?:3-5-|3-7-)?([a-z]+)-?([\d-]*)`.
 
 Skip this section if git isn't installed or the user declined.
 
-1. **Find repos.** For each distinct `project` path from this year's history that still exists, run `git -C <path> rev-parse --show-toplevel`. Deduplicate the results.
-2. **Find the author.** For each repo, the author set is the name and email git uses for new commits in that repo, plus any extra identities the user gives. Pass each one as its own `--author=<regex-escaped value>` flag; git ORs them.
-3. **Read the log.** Run:
-   `git -C <repo> log --all --no-merges --since=<year>-01-01 --until=<year+1>-01-01 --date=short -p --unified=0 --no-color --no-ext-diff --format=%x1e%ad%x1f%s%x1f%B%x1f <author flags>`
-   Split the output on `\x1e`. Each record splits on `\x1f` into date, subject, body and diff. Count every record towards `commits`.
+1. **Find repos.** For each distinct `project` path from this year's history that still exists, ask git for the top-level folder of the repository it belongs to, and skip paths that aren't in one. Deduplicate the results.
+2. **Find the author.** For each repo, the author set is the name and email git uses for new commits in that repo, plus any extra identities the user gives. Filter the log with one author filter per identity, with regex special characters escaped; git keeps commits that match any of them.
+3. **Read the log.** For each repo, read the log across all branches, without merge commits, for commits dated from January 1 of the target year up to but not including January 1 of the next year. For each commit, get its short date, subject, full raw message and its patch with zero lines of context, as plain text (no color, no external diff tool). Separate commits and fields with control characters that can't appear in commit text, so each record splits cleanly into date, subject, body and diff. Count every record towards `commits`.
 4. **Keep Claude commits.** A commit is a Claude commit if its body has a co-author trailer naming Claude (match case-insensitively). For those:
    - Add to `claude_commits`, plus per-repo and per-month counts.
    - Walk the diff. A `+++ b/<path>` line sets the current file (`+++ /dev/null` means none). Skip `--- ` lines. If the current file is not generated, count each `+` line in `lines_added`, add its length minus 1 to `code_chars`, and count each `-` line in `lines_removed`.
 5. **Skip generated files.** A path is generated if it matches:
-   `-lock\.(json|yaml)$|\.lock$|go\.sum$|\.pbxproj$|\.min\.(js|css)$|\.svg$|\.ipynb$|\.csv$|\.tsv$|\.map$|\.snap$|/dist/|/build/|/vendor/`
+   `-lock[.]json$|-lock[.]yaml$|[.]lock$|go[.]sum$|[.]pbxproj$|[.]min[.]js$|[.]min[.]css$|[.]svg$|[.]ipynb$|[.]csv$|[.]tsv$|[.]map$|[.]snap$|/dist/|/build/|/vendor/`
 6. **Tokens:** `code_tokens = round(code_chars / 3.5)`.
 
 ## 4. Persona
