@@ -2,9 +2,9 @@
 
 Compute every stat exactly as defined here. Results should match the full `code-wrapped` plugin, so two people's slides mean the same thing.
 
-`CLAUDE_DIR` is `~/.claude`, unless the user has told you their Claude Code data lives in another folder. Read files line by line and skip lines that aren't valid JSON. Use local time for all dates and hours.
+The data folder is `~/.claude`, unless the user has told you their Claude Code data lives in another folder. Read files line by line and skip lines that aren't valid JSON. Use local time for all dates and hours.
 
-Read only the files named here. Don't open settings, account or credential files, or any file that can hold keys. None of the stats need them.
+Read only the files named here, and nothing else. None of the stats need any other file.
 
 ## Contents
 1. Prompt stats (history.jsonl)
@@ -13,9 +13,9 @@ Read only the files named here. Don't open settings, account or credential files
 4. Persona
 5. stats.json shape
 
-## 1. Prompt stats: `CLAUDE_DIR/history.jsonl`
+## 1. Prompt stats: `history.jsonl` in the data folder
 
-Each line is one prompt the user typed: `{"display": str, "timestamp": int (ms since epoch), "project": str (absolute path), "pastedContents": {...}}`. Ignore `pastedContents`: pasted text can contain secrets, and no stat uses it.
+Each line is one prompt the user typed: `{"display": str, "timestamp": int (ms since epoch), "project": str (absolute path), "pastedContents": {...}}`. Ignore `pastedContents`: pasted text can be private, and no stat uses it.
 
 Trim whitespace from `display` first. Every check below uses the trimmed text. Keep rows whose local date falls in the target year. Then:
 
@@ -45,7 +45,7 @@ Text stats use only rows whose `display` doesn't start with `/` (slash commands 
 
 ## 2. Model and token stats
 
-### Session transcripts: `CLAUDE_DIR/projects/**/*.jsonl` (recursive)
+### Session transcripts: `projects/**/*.jsonl` in the data folder (recursive)
 
 Use lines where `type == "assistant"` and `message.model` exists and isn't `"<synthetic>"`. Keep lines whose ISO `timestamp` starts with the target year. Deduplicate on `message.id`, falling back to the line's `uuid`, because one response is often written across several lines.
 
@@ -70,7 +70,7 @@ Remove any `[...]` suffix, then match `claude-(?:3-5-|3-7-)?([a-z]+)-?([\d-]*)`.
 Skip this section if git isn't installed or the user declined.
 
 1. **Find repos.** For each distinct `project` path from this year's history that still exists, run `git -C <path> rev-parse --show-toplevel`. Deduplicate the results.
-2. **Find the author.** For each repo, the author set is `git config user.name` and `git config user.email` in that repo, plus any extra identities the user gives. Pass each one as its own `--author=<regex-escaped value>` flag; git ORs them.
+2. **Find the author.** For each repo, the author set is the `user.name` and `user.email` values git has for that repo, plus any extra identities the user gives. Pass each one as its own `--author=<regex-escaped value>` flag; git ORs them.
 3. **Read the log.** Run:
    `git -C <repo> log --all --no-merges --since=<year>-01-01 --until=<year+1>-01-01 --date=short -p --unified=0 --no-color --no-ext-diff --format=%x1e%ad%x1f%s%x1f%B%x1f <author flags>`
    Split the output on `\x1e`. Each record splits on `\x1f` into date, subject, body and diff. Count every record towards `commits`.
@@ -78,7 +78,7 @@ Skip this section if git isn't installed or the user declined.
    - Add to `claude_commits`, plus per-repo and per-month counts.
    - Walk the diff. A `+++ b/<path>` line sets the current file (`+++ /dev/null` means none). Skip `--- ` lines. If the current file is not generated, count each `+` line in `lines_added`, add its length minus 1 to `code_chars`, and count each `-` line in `lines_removed`.
 5. **Skip generated files.** A path is generated if it matches:
-   `package-lock\.json|yarn\.lock|pnpm-lock\.yaml|Cargo\.lock|poetry\.lock|uv\.lock|go\.sum|\.pbxproj$|\.lock$|\.min\.(js|css)$|\.svg$|\.ipynb$|\.csv$|\.tsv$|\.map$|\.snap$|/dist/|/build/|/vendor/`
+   `-lock\.(json|yaml)$|\.lock$|go\.sum$|\.pbxproj$|\.min\.(js|css)$|\.svg$|\.ipynb$|\.csv$|\.tsv$|\.map$|\.snap$|/dist/|/build/|/vendor/`
 6. **Tokens:** `code_tokens = round(code_chars / 3.5)`.
 
 ## 4. Persona

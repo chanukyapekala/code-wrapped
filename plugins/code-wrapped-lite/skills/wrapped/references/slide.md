@@ -1,6 +1,6 @@
 # Slide spec
 
-One 1080×1080 slide, dark, warm and typographic. The square fits both X and LinkedIn. Write it as a single self-contained `slide.html` with inline CSS and no scripts. Load nothing from outside the file: no web fonts, stylesheets, scripts or images.
+One 1080×1080 slide, dark, warm and typographic. The square fits both X and LinkedIn. Write it as a single self-contained `slide.html` with inline CSS and no scripts. Load nothing from outside the file: no external fonts, stylesheets, scripts or images.
 
 ## Look
 
@@ -63,12 +63,6 @@ Use the first six that apply. If an odd number applies, add **Questions asked** 
 
 ## Render
 
-```bash
-"<browser>" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
-  --window-size=1080,1080 --virtual-time-budget=6000 \
-  --screenshot=<out>/slide.png file://<out>/slide.html
-```
-
-Look for a browser at these macOS paths: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`, then Chromium, Microsoft Edge and Brave Browser in the same form. On other systems, look on `PATH` for `google-chrome`, `google-chrome-stable`, `chromium`, `chromium-browser`, `microsoft-edge` and `chrome`.
+Use a Chromium-based browser that's already installed, in this order: Chrome, Chromium, Edge, Brave. Run it headless with a 1080×1080 window, a device scale factor of 2, hidden scrollbars and a virtual time budget of 6000 ms, and take a screenshot of the local `slide.html` into `slide.png` in the output folder.
 
 The output is 2160×2160. If text overflows a tile or the footer is cut off, shorten the description rather than shrinking the type, then render once more.
