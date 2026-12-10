@@ -16,7 +16,7 @@ One 1080×1080 slide, dark, warm and typographic. The square fits both X and Lin
 
 Fonts (Google Fonts, always with fallbacks):
 - **Serif:** Source Serif 4 (400, 600), for the title, big numbers and tile values. Fallback: Georgia, serif.
-- **Sans:** DM Sans (400, 500, 700), for descriptions. Fallback: Helvetica, Arial, sans-serif.
+- **Sans:** DM Sans (400), for descriptions. Fallback: Helvetica, Arial, sans-serif.
 - **Mono:** JetBrains Mono (400, 600), for the command line, uppercase labels and footer. Fallback: Menlo, monospace.
 
 ## Layout, top to bottom
@@ -27,7 +27,7 @@ The page is a fixed 1080×1080 box with padding of 54px top, 64px sides and 44px
    - A mono line at 20px in muted, with a clay `$`: `$ claude /wrapped --year {year}`. If there's a scope label, append ` --{label}-projects`, for example `--personal-projects`.
    - The title below it: serif 70px, line-height 1, letter-spacing −0.025em, on two lines. `My {year} in` in paper, then `Claude Code` in clay.
 
-   Right side: a 150px-wide pixel **gift-box mark** in clay, drawn as an inline SVG of rectangles with `shape-rendering="crispEdges"`. Draw your own simple box with a lid and ribbon. Don't draw Anthropic's Clawd mascot or any logo, because this plugin isn't affiliated with Anthropic.
+   Right side: a 150px-wide pixel **gift-box mark**: a clay box with a paper ribbon and bow, drawn as an inline SVG of rectangles with `shape-rendering="crispEdges"`. Draw your own simple box with a lid and ribbon. Don't draw Anthropic's Clawd mascot or any logo, because this plugin isn't affiliated with Anthropic.
 2. **Hero row.** Four equal columns between 1px top and bottom hairlines, with 1px hairlines between the columns. Each column has a serif 54px number above a mono 15px uppercase label (letter-spacing 0.08em, muted):
    - prompts
    - active days
