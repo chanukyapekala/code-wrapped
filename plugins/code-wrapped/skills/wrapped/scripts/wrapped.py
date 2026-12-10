@@ -2,9 +2,9 @@
 """Claude Code Wrapped: build a yearly recap slide from local Claude Code data.
 
 Reads only local files and never sends data anywhere:
-  ~/.claude/history.jsonl           every prompt you typed (time + project)
-  ~/.claude/projects/**/*.jsonl     session transcripts (models, tokens; kept ~30 days)
-  git log in each project you used Claude Code in   commits co-authored with Claude
+  Claude Code prompt history        every prompt you typed (time + project)
+  Claude Code session transcripts   models and tokens (kept ~30 days)
+  git log in each project you used Claude Code in   commits made with Claude
 
 Writes <out>/stats.json, <out>/slide.html and, when Chrome/Chromium is found, <out>/slide.png.
 Prompt text is used only for counts. The output never contains full prompts.

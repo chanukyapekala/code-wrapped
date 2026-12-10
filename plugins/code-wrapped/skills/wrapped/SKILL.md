@@ -26,19 +26,19 @@ Explain this when the user asks, or when a number looks surprising. Being honest
 
 | Stat | Source | Caveat |
 |---|---|---|
-| Prompts, active days, streaks, hours, weekdays, projects, replies | `~/.claude/history.jsonl` | Covers the whole year. Prompt text is used only for counts. |
+| Prompts, active days, streaks, hours, weekdays, projects, replies | Claude Code's prompt history (`history.jsonl`) | Covers the whole year. Prompt text is used only for counts. |
 | Models, most used model | Session transcripts | Transcripts are deleted after about 30 days, so this reflects recent use. |
 | Recorded tokens | Session transcripts | Only the last ~30 days. Never present it as a yearly total. |
-| Commits, lines, tokens of code shipped | `git log` in repos where Claude Code was used, filtered to commits with a `Co-Authored-By: Claude` trailer | Counts what was committed, not what the model processed. Lockfiles and generated files are excluded. Tokens are approximate (characters ÷ 3.5). |
+| Commits, lines, tokens of code shipped | `git log` in repos where Claude Code was used, filtered to commits with a co-author trailer naming Claude | Counts what was committed, not what the model processed. Lockfiles and generated files are excluded. Tokens are approximate (characters ÷ 3.5). |
 
-A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest the usage page of their Claude or API account. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
+A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest their Claude usage page. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
 
 Avoid energy, water and tree comparisons. No per-token figures are published, and public estimates vary 10× or more. Text comparisons hold up better: the slide compares code characters to *Harry Potter and the Philosopher's Stone* (~430K characters).
 
 ## Before the user shares it
 
 1. Show the summary the script prints, then the PNG.
-2. Point out anything that could identify private work. The slide shows no repo names by default, but `stats.json` lists top projects and repos. Tell the user not to share that file publicly unless they've checked it.
+2. Point out anything that could identify their projects. The slide shows no repo names by default, but `stats.json` lists top projects and repos. Tell the user not to share that file publicly unless they've checked it.
 3. Offer a short caption, for example: "My {year} in Claude Code: {prompts} prompts, {commits} commits with Claude. Peak hour: {hour}."
 
 ## Editing the slide
@@ -50,5 +50,5 @@ Keep the slide at 1080×1080 so it fits both X and LinkedIn. If a change makes a
 ## If something is missing
 
 - **No `history.jsonl` or no prompts for the year:** say so plainly. The user may be on a different machine, or keep their Claude Code data in a non-default folder.
-- **No commits with Claude:** the slide falls back to non-git tiles automatically. Mention that commit stats need the `Co-Authored-By: Claude` trailer Claude Code adds by default.
+- **No commits with Claude:** the slide falls back to non-git tiles automatically. Mention that commit stats need the co-author trailer naming Claude that Claude Code adds to commits by default.
 - **No browser for the PNG:** give the user the `slide.html` path to open and screenshot.
