@@ -9,9 +9,7 @@ Builds a recap of the user's year with Claude Code and renders it as a slide the
 
 ## Run it
 
-```bash
-python3 "${CLAUDE_PLUGIN_ROOT:-<skill-dir>/../..}/skills/wrapped/scripts/wrapped.py" --out ~/Desktop/code-wrapped-<year>
-```
+Run `scripts/wrapped.py` from this skill's folder with Python 3, passing `--out ~/Desktop/code-wrapped-<year>`.
 
 Useful flags:
 - `--year 2026`: defaults to the current year.
@@ -20,7 +18,7 @@ Useful flags:
 - `--no-git`: skips commit stats when the user doesn't want their repos scanned.
 - `--no-png`: HTML only.
 
-The script writes `stats.json`, `slide.html` and, when Chrome, Chromium, Edge or Brave is installed, `slide.png`. On macOS, open the PNG with `open`. Look at the PNG yourself before showing it, to catch clipped text.
+The script writes `stats.json`, `slide.html` and, when Chrome, Chromium, Edge or Brave is installed, `slide.png`. Open the PNG for the user. Look at the PNG yourself before showing it, to catch clipped text.
 
 ## Where each number comes from
 
@@ -33,7 +31,7 @@ Explain this when the user asks, or when a number looks surprising. Being honest
 | Recorded tokens | Session transcripts | Only the last ~30 days. Never present it as a yearly total. |
 | Commits, lines, tokens of code shipped | `git log` in repos where Claude Code was used, filtered to commits with a `Co-Authored-By: Claude` trailer | Counts what was committed, not what the model processed. Lockfiles and generated files are excluded. Tokens are approximate (characters ÷ 3.5). |
 
-A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest the Anthropic Console usage page (for API billing) or the account's usage settings. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
+A full-year token total is not stored anywhere locally. If the user wants one, explain that and suggest the usage page of their Claude or API account. If the user asks for an estimate, label it as one ("~1.5B est.") and say what it was extrapolated from. Don't put an unlabelled guess on a slide meant for posting.
 
 Avoid energy, water and tree comparisons. No per-token figures are published, and public estimates vary 10× or more. Text comparisons hold up better: the slide compares code characters to *Harry Potter and the Philosopher's Stone* (~430K characters).
 
@@ -45,17 +43,12 @@ Avoid energy, water and tree comparisons. No per-token figures are published, an
 
 ## Editing the slide
 
-For text changes the user asks for (a different book reference, a title tweak, removing a tile), edit `slide.html` in the output folder and re-render with the same headless Chrome command the script uses:
-
-```bash
-"<chrome>" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
-  --window-size=1080,1080 --virtual-time-budget=6000 --screenshot=<out>/slide.png file://<out>/slide.html
-```
+For text changes the user asks for (a different book reference, a title tweak, removing a tile), edit `slide.html` in the output folder and re-render it the way the script does: a headless Chromium-based browser with a 1080×1080 window, a device scale factor of 2, hidden scrollbars and a virtual time budget of 6000 ms, screenshotting the local `slide.html` into `slide.png`.
 
 Keep the slide at 1080×1080 so it fits both X and LinkedIn. If a change makes a tile wrap past three lines, shorten the text rather than the font size.
 
 ## If something is missing
 
-- **No `history.jsonl` or no prompts for the year:** say so plainly. The user may be on a different machine, or using a custom `CLAUDE_CONFIG_DIR`. The script respects that variable.
+- **No `history.jsonl` or no prompts for the year:** say so plainly. The user may be on a different machine, or keep their Claude Code data in a non-default folder.
 - **No commits with Claude:** the slide falls back to non-git tiles automatically. Mention that commit stats need the `Co-Authored-By: Claude` trailer Claude Code adds by default.
 - **No browser for the PNG:** give the user the `slide.html` path to open and screenshot.

@@ -8,17 +8,17 @@ Reads only local files and never sends data anywhere:
 
 Writes <out>/stats.json, <out>/slide.html and, when Chrome/Chromium is found, <out>/slide.png.
 Prompt text is used only for counts. The output never contains full prompts.
-Never reads ~/.claude.json or credential files, and ignores pasted content in history.
+Reads nothing else, and ignores pasted content in history.
 """
-import argparse, collections as C, datetime as D, glob, html, json, os, re, shutil, subprocess, sys
+import argparse, collections as C, datetime as D, glob, html, json, os, pathlib, re, shutil, subprocess, sys
 
 HOME = os.path.expanduser("~")
 CLAUDE_DIR = os.environ.get("CLAUDE_CONFIG_DIR", os.path.join(HOME, ".claude"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "slide.html")
 
-GENERATED = re.compile(r"(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|Cargo\.lock|poetry\.lock|uv\.lock|go\.sum|"
-                       r"\.pbxproj$|\.lock$|\.min\.(js|css)$|\.svg$|\.ipynb$|\.csv$|\.tsv$|\.map$|\.snap$|/dist/|/build/|/vendor/)")
+GENERATED = re.compile(r"(-lock\.(json|yaml)$|\.lock$|go\.sum$|"
+                       r"\.pbxproj$|\.min\.(js|css)$|\.svg$|\.ipynb$|\.csv$|\.tsv$|\.map$|\.snap$|/dist/|/build/|/vendor/)")
 CHARS_PER_TOKEN = 3.5
 HP1_CHARS = 430_000  # Harry Potter and the Philosopher's Stone: ~77K words
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -115,7 +115,7 @@ def prompt_stats(year):
     return s, project_paths
 
 
-# ---------------------------------------------------------------- transcripts + config
+# ---------------------------------------------------------------- transcripts
 def model_stats(year):
     msgs, tokens, seen, first, last = C.Counter(), C.Counter(), set(), None, None
     for f in glob.glob(os.path.join(CLAUDE_DIR, "projects", "**", "*.jsonl"), recursive=True):
@@ -293,7 +293,7 @@ def render_png(html_path, png_path):
         return False
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     "--window-size=1080,1080", "--virtual-time-budget=6000", f"--screenshot={png_path}",
-                    "file://" + os.path.abspath(html_path)], capture_output=True, timeout=90)
+                    pathlib.Path(html_path).resolve().as_uri()], capture_output=True, timeout=90)
     return os.path.exists(png_path)
 
 
