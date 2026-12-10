@@ -45,7 +45,7 @@ Use the first six that apply. If an odd number applies, add **Questions asked** 
 
 1. **Most used model** (only if `top_model`). Give this tile the clay background and clay-ink text.
    - Value: `{top_model}`.
-   - Below the value, a pill chip (mono 14px, clay-ink background, paper text) reading `{n} models this year` (singular for 1).
+   - Below the value, a pill chip (mono 14px, clay-ink background, paper text) reading `{n} models since {Mon} {D}` (singular for 1), where the date is `recorded_from`, for example "3 models since Nov 20". Session logs go back only about 30 days, so the chip names the start date instead of saying "this year".
    - Description: the model list joined with ` · `.
 2. **Tokens of code shipped** (if `code_tokens > 0`).
    - Value: `~{human(code_tokens)} tokens`.

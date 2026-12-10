@@ -229,7 +229,8 @@ def build_html(year, s, m, g, label):
     e = html.escape
     tiles = []
     if m["top_model"]:
-        chips = f'<div class="chips"><span class="chip on">{len(m["models"])} model{"s" if len(m["models"]) != 1 else ""} this year</span></div>'
+        since = D.date.fromisoformat(m["recorded_from"])  # logs only go back ~30 days, so don't say "this year"
+        chips = f'<div class="chips"><span class="chip on">{len(m["models"])} model{"s" if len(m["models"]) != 1 else ""} since {since.strftime("%b")} {since.day}</span></div>'
         tiles.append(tile("Most used model", e(m["top_model"]), e(" · ".join(m["models"])), "clay", chips))
     if g and g["code_tokens"]:
         copies = g["code_chars"] / HP1_CHARS
