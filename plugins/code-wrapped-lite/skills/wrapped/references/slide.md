@@ -1,6 +1,6 @@
 # Slide spec
 
-One 1080×1080 slide, dark, warm and typographic. The square fits both X and LinkedIn. Write it as a single self-contained `slide.html` with inline CSS and no scripts. The only external resource allowed is the Google Fonts stylesheet.
+One 1080×1080 slide, dark, warm and typographic. The square fits both X and LinkedIn. Write it as a single self-contained `slide.html` with inline CSS and no scripts. Load nothing from outside the file: no web fonts, stylesheets, scripts or images.
 
 ## Look
 
@@ -14,10 +14,10 @@ One 1080×1080 slide, dark, warm and typographic. The square fits both X and Lin
 | clay | `#D97757` | Accent: highlighted numbers, the model tile |
 | clay-ink | `#1F1410` | Text on the clay tile |
 
-Fonts (Google Fonts, always with fallbacks):
-- **Serif:** Source Serif 4 (400, 600), for the title, big numbers and tile values. Fallback: Georgia, serif.
-- **Sans:** DM Sans (400), for descriptions. Fallback: Helvetica, Arial, sans-serif.
-- **Mono:** JetBrains Mono (400, 600), for the command line, uppercase labels and footer. Fallback: Menlo, monospace.
+Fonts (system fonts only, already on the user's computer):
+- **Serif:** `Georgia, "Times New Roman", serif` (400, 600), for the title, big numbers and tile values.
+- **Sans:** `"Helvetica Neue", Helvetica, Arial, sans-serif` (400), for descriptions.
+- **Mono:** `Menlo, Consolas, "DejaVu Sans Mono", monospace` (400, 600), for the command line, uppercase labels and footer.
 
 ## Layout, top to bottom
 
