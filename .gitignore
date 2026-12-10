@@ -3,6 +3,5 @@ __pycache__/
 *.png
 !docs/*.png
 stats.json
-!plugins/*/.claude-plugin/icon.png
 .idea/
 .DS_Store
