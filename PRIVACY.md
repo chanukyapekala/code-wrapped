@@ -26,7 +26,7 @@ Nothing is sent to the plugin's author. There's no analytics or telemetry, and n
 
 ## Network
 
-- Rendering the slide loads fonts from Google Fonts. That's an ordinary web request that includes none of your data.
+- The slide uses fonts already on your computer and loads nothing from the internet. Neither edition makes network requests.
 - **Lite edition:** Claude runs the analysis in your Claude Code session, so the script's output (aggregate stats) becomes part of that conversation like any other command output, under your existing Claude Code terms. The instructions keep raw prompts and credentials out of it.
 
 ## Deleting your data
