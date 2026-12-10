@@ -8,7 +8,7 @@ It's a fun, summarized way to get to know how you actually use Claude Code: when
 
 ## What's on the slide
 
-- Prompts, active days, projects, and commits co-authored with Claude
+- Prompts, active days, projects, and commits made with Claude
 - Most used model and every model you used
 - Tokens of code shipped, compared to *Harry Potter and the Philosopher's Stone*
 - Peak coding hour and a persona (The Midnight Shipper, The Weekend Warrior, ...)
@@ -27,7 +27,7 @@ Requirements: Python 3.8+, git (optional, for commit stats), and Chrome, Chromiu
 |---|---|
 | Prompts, hours, days, streaks, projects | Claude Code prompt history (full year) |
 | Models, recorded tokens | Claude Code session transcripts (kept about 30 days) |
-| Commits, lines, code tokens | `git log` of repos you used Claude Code in, commits with a `Co-Authored-By: Claude` trailer |
+| Commits, lines, code tokens | `git log` of repos you used Claude Code in, commits with a co-author trailer naming Claude |
 
 Claude Code doesn't keep a full-year token count locally, so the slide shows tokens of code you actually shipped, which can be verified. Check `stats.json` before sharing it, because it lists your top project names.
 
