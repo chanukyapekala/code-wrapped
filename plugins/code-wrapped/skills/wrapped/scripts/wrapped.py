@@ -172,7 +172,8 @@ def git_stats(year, project_paths, extra_authors):
                 authors.add(v)
         if not authors:
             continue
-        cmd = ["-C", root, "log", "--all", "--no-merges", f"--since={year}-01-01", f"--until={year + 1}-01-01",
+        # git reads a bare date as that day at the current time of day, so pin both ends to exact times
+        cmd = ["-C", root, "log", "--all", "--no-merges", f"--since={year}-01-01 00:00:00", f"--until={year}-12-31 23:59:59",
                "--format=%x1e%ad%x1f%s%x1f%B%x1f", "--date=short", "-p", "--unified=0", "--no-color", "--no-ext-diff"]
         cmd += [f"--author={re.escape(a)}" for a in authors]
         for block in git(*cmd).split("\x1e")[1:]:
