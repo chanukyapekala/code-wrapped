@@ -91,18 +91,11 @@ Check these in order and use the first that matches:
 
 ## 5. stats.json shape
 
-```json
-{
-  "year": 2026,
-  "prompts": { "prompts": 0, "active_days": 0, "streak_days": 0, "streak_start": "", "busiest_day": "",
-               "busiest_day_prompts": 0, "hours": [], "weekdays": [], "months": [], "peak_hour": 0,
-               "night_share": 0, "weekend_share": 0, "top_weekday": "", "top_month": "", "top_month_prompts": 0,
-               "projects": 0, "top_projects": [], "words_typed": 0, "please": 0, "thanks": 0,
-               "questions": 0, "top_reply": "", "top_reply_count": 0, "persona": "" },
-  "models": { "models": [], "top_model": null, "model_messages": {}, "recorded_tokens": 0,
-              "recorded_output_tokens": 0, "recorded_from": "", "recorded_to": "" },
-  "git": null
-}
-```
+Write one JSON object with four keys, in this order:
+
+- `year`: the target year, as a number.
+- `prompts`: an object with `prompts`, `active_days`, `streak_days`, `streak_start`, `busiest_day`, `busiest_day_prompts`, `hours`, `weekdays`, `months`, `peak_hour`, `night_share`, `weekend_share`, `top_weekday`, `top_month`, `top_month_prompts`, `projects`, `top_projects`, `words_typed`, `please`, `thanks`, `questions`, `top_reply`, `top_reply_count` and `persona`. Counts are numbers, dates and names are strings, and `hours`, `weekdays`, `months` and `top_projects` are lists.
+- `models`: an object with `models` (a list), `top_model` (null when there are none), `model_messages` (an object of counts per model), `recorded_tokens`, `recorded_output_tokens`, `recorded_from` and `recorded_to`.
+- `git`: null when git didn't run.
 
 When git ran, `git` holds `repos_scanned`, `commits`, `claude_commits`, `lines_added`, `lines_removed`, `code_chars`, `code_tokens`, `claude_commits_by_month` (a list of 12 counts, January first) and `claude_commits_by_repo` (top 5 as `[[repo, count], ...]`).
