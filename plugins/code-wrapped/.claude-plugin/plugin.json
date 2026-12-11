@@ -1,6 +1,6 @@
 {
   "name": "code-wrapped",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Your year in Claude Code, Wrapped-style: a shareable recap slide built from your local Claude Code history and git commits. Everything stays on your machine.",
   "author": {
     "name": "chanukyapekala"
