@@ -38,12 +38,6 @@ A full-year token total isn't stored locally. If the user wants one, say so and 
 
 Leave out energy, water and tree comparisons: no per-token figures are published and estimates vary 10× or more. The slide uses a text comparison instead (see `references/slide.md`).
 
-## Where it runs
-
-- **Claude Code, in the terminal or in the Code tab of the Claude desktop app:** follow the workflow above. Both use the same Claude Code data folder.
-- **Cowork:** your work runs in a virtual machine that sees only the folders the user connects, so the default data folder and output folder aren't there. Ask the user to connect Claude Code's data folder (a hidden folder in their home folder) and use it from where it appears. Write the output to a connected folder so they can open it. If the project paths from the prompt history don't exist there, commit stats are skipped; tell the user that running the recap in Claude Code adds them.
-- **A chat that can't see the user's files:** say the recap runs in Claude Code or Cowork, because it reads files on the user's computer. Don't ask them to paste or share their prompt history.
-
 ## When data is missing
 
 - **No prompts for the year:** say so. The user may be on another machine, or keep their Claude Code data in a non-default folder. Ask them for the folder rather than searching for it.
