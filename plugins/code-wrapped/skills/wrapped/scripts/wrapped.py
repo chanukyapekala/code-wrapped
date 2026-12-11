@@ -172,7 +172,8 @@ def git_stats(year, project_paths, extra_authors):
                 authors.add(v)
         if not authors:
             continue
-        cmd = ["-C", root, "log", "--all", "--no-merges", f"--since={year}-01-01", f"--until={year + 1}-01-01",
+        # git reads a bare date as that day at the current time of day, so pin both ends to exact times
+        cmd = ["-C", root, "log", "--all", "--no-merges", f"--since={year}-01-01 00:00:00", f"--until={year}-12-31 23:59:59",
                "--format=%x1e%ad%x1f%s%x1f%B%x1f", "--date=short", "-p", "--unified=0", "--no-color", "--no-ext-diff"]
         cmd += [f"--author={re.escape(a)}" for a in authors]
         for block in git(*cmd).split("\x1e")[1:]:
@@ -229,7 +230,8 @@ def build_html(year, s, m, g, label):
     e = html.escape
     tiles = []
     if m["top_model"]:
-        chips = f'<div class="chips"><span class="chip on">{len(m["models"])} model{"s" if len(m["models"]) != 1 else ""} this year</span></div>'
+        since = D.date.fromisoformat(m["recorded_from"])  # logs only go back ~30 days, so don't say "this year"
+        chips = f'<div class="chips"><span class="chip on">{len(m["models"])} model{"s" if len(m["models"]) != 1 else ""} since {since.strftime("%b")} {since.day}</span></div>'
         tiles.append(tile("Most used model", e(m["top_model"]), e(" · ".join(m["models"])), "clay", chips))
     if g and g["code_tokens"]:
         copies = g["code_chars"] / HP1_CHARS
@@ -252,7 +254,7 @@ def build_html(year, s, m, g, label):
     tiles.append(tile("Favorite day", e(s["top_weekday"]),
                       f'Weekends were {s["weekend_share"]}% of my year. Best streak: {s["streak_days"]} days in a row.'))
     if s["top_reply"]:
-        sorry = " Sorry, Clawd." if s["please"] > 3 * max(s["thanks"], 1) else ""
+        sorry = " Sorry, Claude." if s["please"] > 3 * max(s["thanks"], 1) else ""
         tiles.append(tile("Most-sent reply", f'<span class="c">“{e(s["top_reply"])}”</span> × {s["top_reply_count"]}',
                           f'“please” {s["please"]} times. “thanks” {s["thanks"]} times.{sorry}'))
     else:
