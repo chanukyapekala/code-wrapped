@@ -254,7 +254,7 @@ def build_html(year, s, m, g, label):
     tiles.append(tile("Favorite day", e(s["top_weekday"]),
                       f'Weekends were {s["weekend_share"]}% of my year. Best streak: {s["streak_days"]} days in a row.'))
     if s["top_reply"]:
-        sorry = " Sorry, Clawd." if s["please"] > 3 * max(s["thanks"], 1) else ""
+        sorry = " Sorry, Claude." if s["please"] > 3 * max(s["thanks"], 1) else ""
         tiles.append(tile("Most-sent reply", f'<span class="c">“{e(s["top_reply"])}”</span> × {s["top_reply_count"]}',
                           f'“please” {s["please"]} times. “thanks” {s["thanks"]} times.{sorry}'))
     else:
@@ -300,6 +300,7 @@ def render_png(html_path, png_path):
 
 
 def main():
+    global CLAUDE_DIR
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, default=D.date.today().year)
     ap.add_argument("--out", default=None, help="output directory (default ./code-wrapped-<year>)")
@@ -307,7 +308,10 @@ def main():
     ap.add_argument("--author", action="append", default=[], help="extra git author name/email to count (repeatable)")
     ap.add_argument("--no-git", action="store_true", help="skip git commit stats")
     ap.add_argument("--no-png", action="store_true", help="skip PNG rendering")
+    ap.add_argument("--data", default=None, help="Claude Code data folder, if it isn't the default (for example a folder connected in Cowork)")
     a = ap.parse_args()
+    if a.data:
+        CLAUDE_DIR = os.path.abspath(os.path.expanduser(a.data))
 
     s, paths = prompt_stats(a.year)
     if not s:

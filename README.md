@@ -41,6 +41,12 @@ python3 plugins/code-wrapped/skills/wrapped/scripts/wrapped.py --year 2026 --lab
 
 Requirements: Python 3.8+, git (optional, for commit stats), and Chrome, Chromium, Edge or Brave (optional, for the PNG).
 
+### In the Claude desktop app
+
+- **Code tab:** works like the terminal. It uses the same Claude Code data folder and plugins, so install as above and ask for your wrapped.
+- **Cowork:** add `chanukyapekala/code-wrapped` as a marketplace under Customize → Plugins. Cowork works in a virtual machine that only sees folders you connect, so connect `~/.claude` (hidden on macOS; press Cmd+Shift+. in the folder picker to show it) and a folder for the output. Commit stats look for your repos at the paths Claude Code recorded, which Cowork may not see, so for the full slide run it from the Code tab or the terminal.
+- **Chat:** the recap reads files on your computer, so it needs Claude Code or Cowork.
+
 ## Where the numbers come from
 
 | Stat | Source |

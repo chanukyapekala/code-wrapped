@@ -17,6 +17,7 @@ Useful flags:
 - `--author "Other Name"`: extra git author names or emails to count. Use it when the user commits under more than one identity.
 - `--no-git`: skips commit stats when the user doesn't want their repos scanned.
 - `--no-png`: HTML only.
+- `--data <folder>`: Claude Code's data folder, when it isn't in the default place (for example a folder the user connected in Cowork).
 
 The script writes `stats.json`, `slide.html` and, when Chrome, Chromium, Edge or Brave is installed, `slide.png`. Open the PNG for the user. Look at the PNG yourself before showing it, to catch clipped text.
 
@@ -46,6 +47,12 @@ Avoid energy, water and tree comparisons. No per-token figures are published, an
 For text changes the user asks for (a different book reference, a title tweak, removing a tile), edit `slide.html` in the output folder and re-render it the way the script does: a headless Chromium-based browser with a 1080×1080 window, a device scale factor of 2, hidden scrollbars and a virtual time budget of 6000 ms, screenshotting the local `slide.html` into `slide.png`.
 
 Keep the slide at 1080×1080 so it fits both X and LinkedIn. If a change makes a tile wrap past three lines, shorten the text rather than the font size.
+
+## Where it runs
+
+- **Claude Code, in the terminal or in the Code tab of the Claude desktop app:** run the script as above. Both use the same Claude Code data folder.
+- **Cowork:** your work runs in a virtual machine that sees only the folders the user connects, so the default data folder and `~/Desktop` aren't the user's. Ask the user to connect Claude Code's data folder (a hidden folder in their home folder), pass it with `--data`, and pass a connected folder as `--out` so they can open the result. If the project paths from the prompt history don't exist there, the script skips commit stats; tell the user that running it in Claude Code adds them.
+- **A chat that can't see the user's files:** say the recap runs in Claude Code or Cowork, because it reads files on the user's computer. Don't ask them to paste or share their prompt history.
 
 ## If something is missing
 
